@@ -9,13 +9,13 @@ class Solution:
             q.append((r,c))
             vis.add((r,c))
 
-            ans=1
+            ans=True
 
             dir=[(0,1),(1,0),(-1,0),(0,-1)]
             while q:
                 r,c=q.popleft()
                 if r==0 or c==0 or r==row-1 or c==col-1:
-                    ans=0
+                    ans=False
                 for dr,dc in dir:
                     nr=dr+r
                     nc=dc+c
@@ -34,5 +34,5 @@ class Solution:
         for r in range(row):
             for c in range(col):
                 if grid[r][c]==0 and (r,c) not in vis:
-                    res+=bfs(r,c)
+                    res+=1 if bfs(r,c) else 0
         return res

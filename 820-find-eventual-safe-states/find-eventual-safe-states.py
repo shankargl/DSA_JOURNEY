@@ -1,25 +1,28 @@
 class Solution:
-    def eventualSafeNodes(self, graph: List[List[int]]) -> List[int]:
-        n=len(graph)
-        def topo(n,edge):
-            new=[[] for i in range(n)]
-            inde=[0]*n
-            for j in range(n):
-                for k in edge[j]:
-                    new[k].append(j)
-                    inde[j]+=1
-            q=deque()
-            for i in range(n):
-                if inde[i]==0:
-                    q.append(i)
+    def eventualSafeNodes(self, graph: list[list[int]]) -> list[int]:
+        N=len(graph)
+        adj=[[] for _ in range(N)]
+        indgree=[0]*N
+        for i in range(N):
+            for edge in graph[i]:
+                adj[edge].append(i)
+                indgree[i]+=1
 
-            ans=[]
-            while q:
-                node=q.popleft()
-                ans.append(node)
-                for nei in new[node]:
-                    inde[nei]-=1
-                    if inde[nei]==0:
-                        q.append(nei)
-            return sorted(ans)
-        return topo(n,graph)
+
+        q=deque()
+        for i in range(N):
+            if indgree[i]==0:
+                q.append(i)
+
+
+        ans=[]
+        while q:
+            node=q.popleft()
+            ans.append(node)
+            for nei in adj[node]:
+                indgree[nei]-=1
+                if indgree[nei]==0:
+                    q.append(nei)
+
+
+        return sorted(ans)

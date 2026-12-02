@@ -16,7 +16,7 @@ class Solution:
             stack.append(slow.val)
             slow=slow.next
 
-        print(stack)
+        #print(stack)
         ans=float('-inf')
         l=len(stack)-1
         temp=head

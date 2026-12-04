@@ -12,7 +12,4 @@ class Solution:
                 avg=total/k
                 if avg>=threshold:
                     ans+=1
-            elif i-l+1>k:
-                total-=arr[l]
-                l+=1
         return ans

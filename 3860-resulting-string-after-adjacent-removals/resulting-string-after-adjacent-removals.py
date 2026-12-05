@@ -7,7 +7,7 @@ class Solution:
                 continue
             last=stack.pop()
             diff=(ord(s[i])-ord(last)+26)%26
-            print(diff)
+            #print(diff)
             if (diff==1 or diff==25):
                 continue
             else:

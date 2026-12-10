@@ -13,5 +13,5 @@ class Solution:
                 if ans[ind] not in mp:
                     mp[ans[ind]]=ind
         
-        print(mp)
+        #print(mp)
         return ans

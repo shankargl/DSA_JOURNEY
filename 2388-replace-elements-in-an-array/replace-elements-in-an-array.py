@@ -9,9 +9,7 @@ class Solution:
             if j in mp:
                 ind=mp[j]
                 ans[ind]=k
-                del mp[j]
-                if ans[ind] not in mp:
-                    mp[ans[ind]]=ind
-        
+                mp[ans[ind]]=ind
+              
         #print(mp)
         return ans

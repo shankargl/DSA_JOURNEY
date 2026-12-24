@@ -12,12 +12,12 @@ class Solution:
         def dfs(root,count):
             nonlocal ans
             if root is None:
+                ans=max(ans,count)
                 return 
 
             dfs(root.left,count+1)
             dfs(root.right,count+1)
-            ans=max(ans,count)
 
 
         dfs(root,0)
-        return ans+1
+        return ans

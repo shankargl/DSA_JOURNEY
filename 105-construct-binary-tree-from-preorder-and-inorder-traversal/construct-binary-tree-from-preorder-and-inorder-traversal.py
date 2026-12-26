@@ -1,31 +1,29 @@
 class Solution:
     def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
 
-        def dfs(preorder, pstart, pend, inorder, istart, iend, mp):
-            if pstart > pend or istart > iend:
+        index=0
+        def dfs(start,end,mp):
+            nonlocal index
+            if start>end :
                 return None
+            
+            val=preorder[index]
+            index=index+1
+            tree=TreeNode(val)
 
-            tree = TreeNode(preorder[pstart])
-            mid = mp[preorder[pstart]]
-
-            left = mid - istart
-
-            tree.left = dfs(preorder, pstart+1, pstart+left,
-                            inorder, istart, mid-1, mp)
-
-            tree.right = dfs(preorder, pstart+left+1, pend,
-                             inorder, mid+1, iend, mp)
+            mid=mp[val]
+            tree.left=dfs(start,mid-1,mp)
+            tree.right=dfs(mid+1,end,mp)
 
             return tree
 
-        mp = {}
+
+        mp={}
         for i in range(len(inorder)):
-            mp[inorder[i]] = i
+            mp[inorder[i]]=i
 
-        tree = dfs(preorder, 0, len(preorder)-1,
-                   inorder, 0, len(inorder)-1, mp)
 
-        return tree
+        return dfs(0,len(inorder)-1,mp)
 
     
         

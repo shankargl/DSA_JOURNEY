@@ -23,7 +23,6 @@ class Solution:
                 ans= sumi==targetSum
                 if ans==True:
                     count.append(cur.copy())
-                sumi-=root.val
             left = dfs(root.left,cur,sumi)
 
             right = dfs(root.right,cur,sumi)
